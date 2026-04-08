@@ -1,11 +1,13 @@
 let userScore = 0, computerScore = 0;
 const userScore_span = document.getElementById("user-score");
 const computerScore_span = document.getElementById("computer-score");
-const scoreBoard_div = document.querySelector(".score-board");
 const result_p = document.querySelector(".result > p");
 const rock_div = document.getElementById("r");
 const paper_div = document.getElementById("p");
 const scissors_div = document.getElementById("s");
+const userLabel_div = document.getElementById("user-label");
+const playerName_input = document.getElementById("player-name");
+let playerName = "User";
 
 
 function convertToWord(ch){
@@ -20,7 +22,7 @@ function win(userChoice, computerChoice){
     userScore++;
     userScore_span.innerHTML = userScore;
     computerScore_span.innerHTML = computerScore;
-    const smallUserWord = "User".fontsize(3).sub();
+    const smallUserWord = playerName.fontsize(3).sub();
     const smallCompWord = "Comp".fontsize(3).sub();
     result_p.innerHTML = `${convertToWord(userChoice)}${smallUserWord} beats ${convertToWord(computerChoice)}${smallCompWord}`;
     document.getElementById(userChoice).classList.add('green-glow');
@@ -31,7 +33,7 @@ function lose(userChoice, computerChoice){
     computerScore++;
     userScore_span.innerHTML = userScore;
     computerScore_span.innerHTML = computerScore;
-    const smallUserWord = "User".fontsize(3).sub();
+    const smallUserWord = playerName.fontsize(3).sub();
     const smallCompWord = "Comp".fontsize(3).sub();
     result_p.innerHTML = `${convertToWord(computerChoice)}${smallCompWord} beats ${convertToWord(userChoice)}${smallUserWord}`;
     document.getElementById(userChoice).classList.add('red-glow');
@@ -41,9 +43,15 @@ function lose(userChoice, computerChoice){
 function draw(userChoice){
     userScore_span.innerHTML = userScore;
     computerScore_span.innerHTML = computerScore;
-    result_p.innerHTML = `Both ${convertToWord(userChoice)} and hence Draw`;
+    result_p.innerHTML = `${playerName} and Comp both picked ${convertToWord(userChoice)}. Draw`;
     document.getElementById(userChoice).classList.add('gray-glow');
     setTimeout( function() { document.getElementById(userChoice).classList.remove('gray-glow')} , 300);
+}
+
+function updatePlayerName(name){
+    const trimmedName = name.trim();
+    playerName = trimmedName || "User";
+    userLabel_div.textContent = playerName;
 }
 
 function getComputerChoice(){
@@ -84,6 +92,10 @@ paper_div.addEventListener('click', function(){
 
 scissors_div.addEventListener('click', function(){
     game("s");
+})
+
+playerName_input.addEventListener('input', function(event){
+    updatePlayerName(event.target.value);
 })
 
 }
