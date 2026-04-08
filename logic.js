@@ -3,9 +3,21 @@ const userScore_span = document.getElementById("user-score");
 const computerScore_span = document.getElementById("computer-score");
 const scoreBoard_div = document.querySelector(".score-board");
 const result_p = document.querySelector(".result > p");
+const userLabel_div = document.getElementById("user-label");
 const rock_div = document.getElementById("r");
 const paper_div = document.getElementById("p");
 const scissors_div = document.getElementById("s");
+const playerName_input = document.getElementById("player-name");
+const saveName_button = document.getElementById("save-name");
+
+let playerName = "User";
+
+function updatePlayerName(nextName){
+    const trimmedName = nextName.trim();
+    playerName = trimmedName || "User";
+    userLabel_div.textContent = playerName;
+    playerName_input.value = playerName === "User" ? "" : playerName;
+}
 
 
 function convertToWord(ch){
@@ -20,7 +32,7 @@ function win(userChoice, computerChoice){
     userScore++;
     userScore_span.innerHTML = userScore;
     computerScore_span.innerHTML = computerScore;
-    const smallUserWord = "User".fontsize(3).sub();
+    const smallUserWord = playerName.fontsize(3).sub();
     const smallCompWord = "Comp".fontsize(3).sub();
     result_p.innerHTML = `${convertToWord(userChoice)}${smallUserWord} beats ${convertToWord(computerChoice)}${smallCompWord}`;
     document.getElementById(userChoice).classList.add('green-glow');
@@ -31,7 +43,7 @@ function lose(userChoice, computerChoice){
     computerScore++;
     userScore_span.innerHTML = userScore;
     computerScore_span.innerHTML = computerScore;
-    const smallUserWord = "User".fontsize(3).sub();
+    const smallUserWord = playerName.fontsize(3).sub();
     const smallCompWord = "Comp".fontsize(3).sub();
     result_p.innerHTML = `${convertToWord(computerChoice)}${smallCompWord} beats ${convertToWord(userChoice)}${smallUserWord}`;
     document.getElementById(userChoice).classList.add('red-glow');
@@ -74,6 +86,8 @@ function game(userChoice){
 }
 
 function main(){
+    updatePlayerName(playerName);
+
     rock_div.addEventListener('click', function(){
     game("r");
 })
@@ -84,6 +98,16 @@ paper_div.addEventListener('click', function(){
 
 scissors_div.addEventListener('click', function(){
     game("s");
+})
+
+saveName_button.addEventListener('click', function(){
+    updatePlayerName(playerName_input.value);
+})
+
+playerName_input.addEventListener('keydown', function(event){
+    if(event.key === "Enter"){
+        updatePlayerName(playerName_input.value);
+    }
 })
 
 }
